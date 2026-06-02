@@ -1,0 +1,140 @@
+/* ============================================================
+   CodePulse AI — Global CSS
+   Design System: Dark glassmorphism with vibrant accents
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Base Reset ---- */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-900 text-gray-100 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(98, 113, 245, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(6, 214, 227, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-dark-400 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary-600; }
+}
+
+/* ---- Component Layer ---- */
+@layer components {
+
+  /* Glass Card */
+  .glass-card {
+    @apply rounded-2xl border border-white/5 backdrop-blur-sm;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  /* Gradient Border Card */
+  .gradient-border {
+    @apply relative rounded-2xl p-px;
+    background: linear-gradient(135deg, rgba(98,113,245,0.4), rgba(168,85,247,0.2), rgba(6,214,227,0.2));
+  }
+  .gradient-border-inner {
+    @apply rounded-2xl bg-dark-700 p-6;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           font-semibold text-sm text-white overflow-hidden
+           transition-all duration-300 ease-out
+           hover:scale-[1.02] active:scale-[0.98] cursor-pointer;
+    background: linear-gradient(135deg, #6271f5, #a855f7);
+    box-shadow: 0 4px 20px rgba(98, 113, 245, 0.35);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 30px rgba(98, 113, 245, 0.5);
+  }
+  .btn-primary:disabled {
+    @apply opacity-60 cursor-not-allowed scale-100;
+    box-shadow: none;
+  }
+
+  /* Ghost Button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           font-medium text-sm text-gray-300 border border-white/10
+           transition-all duration-200
+           hover:bg-white/5 hover:border-white/20 hover:text-white
+           active:scale-95 cursor-pointer;
+  }
+
+  /* Input Field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-sm text-gray-100 placeholder-gray-500
+           border border-white/10 outline-none
+           transition-all duration-200;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .input-field:focus {
+    @apply border-primary-500;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(98, 113, 245, 0.15);
+  }
+
+  /* Stat Card */
+  .stat-card {
+    @apply glass-card p-6 animate-fade-in;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-easy   { @apply bg-green-500/20 text-green-400; }
+  .badge-medium { @apply bg-orange-500/20 text-orange-400; }
+  .badge-hard   { @apply bg-red-500/20 text-red-400; }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
+           text-gray-400 transition-all duration-200 cursor-pointer;
+  }
+  .nav-item:hover { @apply bg-white/5 text-gray-200; }
+  .nav-item.active {
+    @apply text-white;
+    background: linear-gradient(135deg, rgba(98,113,245,0.2), rgba(168,85,247,0.1));
+    border-left: 3px solid #6271f5;
+  }
+
+  /* Streak flame */
+  .streak-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+           bg-orange-500/20 text-orange-400 text-sm font-bold;
+  }
+}
+
+/* ---- Utility Layer ---- */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #6271f5, #a855f7, #06d6e3);
+  }
+
+  .glow-primary { box-shadow: 0 0 20px rgba(98, 113, 245, 0.4); }
+  .glow-cyan    { box-shadow: 0 0 20px rgba(6, 214, 227, 0.3); }
+  .glow-purple  { box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
+}

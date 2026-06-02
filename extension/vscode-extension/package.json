@@ -1,0 +1,97 @@
+{
+  "name": "codepulse-ai",
+  "displayName": "CodePulse AI",
+  "description": "Track your coding activity, build daily streaks, and practice AI-generated coding questions — all from VS Code.",
+  "version": "1.0.0",
+  "publisher": "codepulse-ai",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#0a0b14",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/codepulse-ai"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/codepulse-ai/issues"
+  },
+  "homepage": "https://github.com/your-username/codepulse-ai#readme",
+  "categories": [
+    "Other",
+    "Visualization",
+    "Education"
+  ],
+  "keywords": [
+    "coding tracker",
+    "activity",
+    "streak",
+    "productivity",
+    "AI",
+    "practice"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "CodePulse AI",
+      "properties": {
+        "codepulse.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "URL of the CodePulse AI backend server."
+        },
+        "codepulse.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable CodePulse activity tracking."
+        },
+        "codepulse.heartbeatInterval": {
+          "type": "number",
+          "default": 120,
+          "description": "Heartbeat interval in seconds (how often to send activity pings)."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "codepulse.login",
+        "title": "CodePulse AI: Login"
+      },
+      {
+        "command": "codepulse.logout",
+        "title": "CodePulse AI: Logout"
+      },
+      {
+        "command": "codepulse.showStatus",
+        "title": "CodePulse AI: Show Status"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.5",
+    "@vscode/vsce": "^2.27.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.2"
+  }
+}

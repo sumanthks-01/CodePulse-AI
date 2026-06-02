@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: codepulse_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${DATABASE_NAME:-codepulse}
+      MYSQL_USER: ${DATABASE_USERNAME:-codepulse}
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD:-codepulse_dev_password}
+    ports:
+      - "3307:3306"
+    volumes:
+      - codepulse_mysql_data:/var/lib/mysql
+      - ./database/schema/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - codepulse_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # Uncomment below in Phase 9 for full-stack Docker deployment
+  # backend:
+  #   build: ./backend/springboot-api
+  #   container_name: codepulse_backend
+  #   depends_on:
+  #     mysql:
+  #       condition: service_healthy
+  #   environment:
+  #     DATABASE_URL: jdbc:mysql://mysql:3306/${DATABASE_NAME:-codepulse}
+  #     DATABASE_USERNAME: ${DATABASE_USERNAME:-codepulse_user}
+  #     DATABASE_PASSWORD: ${DATABASE_PASSWORD:-codepulse_pass}
+  #     JWT_SECRET: ${JWT_SECRET}
+  #   ports:
+  #     - "8080:8080"
+  #   networks:
+  #     - codepulse_network
+
+  # frontend:
+  #   build: ./frontend/react-dashboard
+  #   container_name: codepulse_frontend
+  #   ports:
+  #     - "80:80"
+  #   networks:
+  #     - codepulse_network
+
+volumes:
+  codepulse_mysql_data:
+
+networks:
+  codepulse_network:
+    driver: bridge

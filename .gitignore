@@ -1,0 +1,34 @@
+# .gitignore — CodePulse AI
+
+# Environment variables (NEVER commit these)
+.env
+*.env
+!.env.example
+
+# Java / Maven
+backend/springboot-api/target/
+*.class
+*.jar
+*.war
+
+# Node.js / Frontend
+frontend/react-dashboard/node_modules/
+frontend/react-dashboard/dist/
+
+# VS Code Extension
+extension/vscode-extension/node_modules/
+extension/vscode-extension/out/
+extension/vscode-extension/*.vsix
+
+# IDEs
+.idea/
+.vscode/settings.json
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
